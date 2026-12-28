@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#174b39">
+<title>Decorate the Christmas Tree</title>
+<style>
+:root{--green:#174b39;--red:#b8323c;--gold:#f3ca69;--cream:#fff8e9;--ink:#29382f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:#173c32 url("image/22.jpg") center/cover fixed}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}.app{width:min(1400px,98%);margin:auto;padding:14px 8px 28px}header{text-align:center;padding:8px}header h1,header p,.tree-title{color:#123f2d;font-family:"Segoe Print","Comic Sans MS","Trebuchet MS",sans-serif;font-weight:800;letter-spacing:.2px;-webkit-text-stroke:.8px #fff;paint-order:stroke fill;text-shadow:0 2px 3px rgba(0,0,0,.16)}header h1{font-size:clamp(28px,5vw,46px);margin:5px 0;line-height:1.2}header p{font-size:clamp(14px,2vw,18px);margin:8px 0;line-height:1.35}.tree-title{text-align:center;margin:5px 0 12px;font-size:clamp(20px,3vw,27px);line-height:1.25}.screen{display:none}.screen.active{display:block}.panel{background:rgba(255,248,233,.97);border:3px solid var(--gold);border-radius:22px;padding:22px;box-shadow:0 10px 30px #102d2480}.start-panel,.final-panel{max-width:760px;margin:28px auto;text-align:center}.start-panel h2{color:var(--green);font-size:28px}.main-btn{background:var(--red);color:white;padding:14px 30px;border-radius:40px;font-weight:bold;font-size:19px;box-shadow:0 4px 0 #7f202a;margin-top:12px}.main-btn:active{transform:translateY(2px);box-shadow:none}.game-header{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}.counter{background:var(--cream);border:2px solid var(--gold);border-radius:15px;padding:9px 16px;font-weight:bold}.progress-wrap{height:13px;background:#ffffffb8;border-radius:20px;overflow:hidden;margin:10px 0 18px}.progress-bar{height:100%;width:0;background:#f3c64f;transition:width .25s}.game-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(210px,.65fr);gap:22px;align-items:center}.tree-area{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;min-height:0}.decorations-panel{background:rgba(255,248,233,.96);border:3px solid var(--gold);border-radius:22px;padding:15px;box-shadow:0 8px 24px #102d2466}.tree-title{text-align:center;margin:5px 0 12px}.decorations-panel h2{color:var(--green);text-align:center;margin:5px 0 12px;text-shadow:none}.tree-stage{width:100%;max-width:650px;aspect-ratio:1/1.12;margin:auto;position:relative;touch-action:none}.tree-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}.placed-decoration{position:absolute;width:9.5%;max-height:13%;height:auto;object-fit:contain;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;z-index:3}.placed-decoration:active{cursor:grabbing}.placed-decoration{touch-action:none}.tree-placeholder{position:absolute;inset:0;border:2px dashed transparent;pointer-events:none}.tree-stage.drag-over .tree-placeholder{border-color:#e6b83d;border-radius:15px}.decorations-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:300px;margin:0 auto}.decoration{background:transparent;border:2px solid transparent;border-radius:16px;min-height:100px;padding:7px;display:flex;align-items:center;justify-content:center;position:relative;touch-action:none;user-select:none}.decoration img{width:86px;height:86px;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 5px #102d2480)}.decoration.available{cursor:pointer}.decoration.available:hover{border-color:#f3ca69;background:#ffffff20;transform:scale(1.06)}.decoration.ready{border-color:#a8e6b8;background:#ffffff24;cursor:pointer}.decoration.completed{opacity:.28;filter:grayscale(1);pointer-events:none}.decoration-number{position:absolute;top:4px;left:7px;font-size:11px;color:#777}.instruction{text-align:center;color:var(--green);font-weight:bold;font-size:14px;margin:10px 0 3px}.drag-hint{text-align:center;color:#fff;text-shadow:0 2px 4px #18352b;font-weight:normal;font-size:14px;margin:10px 0 3px}.question-overlay{position:fixed;inset:0;background:#0f231bbd;display:none;align-items:center;justify-content:center;padding:14px;z-index:100}.question-overlay.show{display:flex}.question-card{background:var(--cream);border:4px solid var(--gold);border-radius:25px;width:min(560px,100%);padding:24px;text-align:center;box-shadow:0 15px 50px #0005;max-height:94vh;overflow:auto}.question-card h2{color:var(--red);font-size:23px;margin:0 0 10px}.question{color:var(--green);font-weight:bold;font-size:clamp(22px,4vw,29px);line-height:1.35;margin:20px 0}.pair-instructions{text-align:left;background:#fff;padding:14px 18px;border-radius:14px;line-height:1.8}.pair-instructions strong{color:var(--red)}.follow-up{font-size:14px;color:#666}.secondary-btn{background:var(--green);color:white;border-radius:30px;padding:13px 24px;font-weight:bold;font-size:16px}.file-errors{background:#fff0ed;border:2px solid #bd403b;color:#8c2525;border-radius:12px;padding:9px 12px;margin:10px 0;font-size:13px;overflow-wrap:anywhere}.file-errors:empty{display:none}.final-panel h2{color:var(--red);font-size:clamp(30px,6vw,48px);margin:5px}.final-tree{width:min(420px,90%);margin:12px auto;position:relative;aspect-ratio:1/1.12}.final-tree .tree-image{width:100%;height:100%}.final-tree .placed-decoration{pointer-events:none}.drag-ghost{position:fixed!important;z-index:9999!important;pointer-events:none!important;margin:0!important;transform:none!important}.flight-decoration{position:fixed;z-index:9999;object-fit:contain;pointer-events:none;transition:left .65s ease,top .65s ease,width .65s ease,height .65s ease;}.hidden{display:none!important}
+@media(max-width:700px){body{background-attachment:scroll}.game-layout{grid-template-columns:1fr;gap:8px}.tree-area{min-height:auto}.tree-stage{max-width: min(78vw,520px)}.decorations-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:620px}.decoration{min-height:62px;padding:3px}.decoration img{width:54px;height:54px}.decoration-number{font-size:9px}.panel{padding:14px}}
+@media(max-width:420px){.tree-stage{max-width:88vw}.decoration{min-height:52px}.decoration img{width:44px;height:44px}.counter{font-size:13px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1 id="gameTitle">Decorate the Christmas Tree</h1><p>Tap a decoration, answer the question and make your tree beautiful!</p></header>
+<section class="screen active" id="startScreen"><div class="panel start-panel"><h2>Let's decorate!</h2><p>Tap a decoration, answer the question together and watch it move onto your Christmas tree!</p><p>Work with your partner and speak English!</p><button class="main-btn" id="startButton">Start Game</button><div class="file-errors" id="startErrors"></div></div></section>
+<section class="screen" id="gameScreen"><div class="game-header"><div class="counter" id="questionsCounter">Questions left: 10/10</div><div class="counter" id="decorationsCounter">Decorations left: 10/10</div></div><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div><div class="game-layout"><div class="tree-area"><h2 class="tree-title">Your Christmas Tree</h2><div class="tree-stage" id="treeStage"><img src="image/tree.png" class="tree-image" alt="Christmas tree"><div class="tree-placeholder"></div></div><p class="drag-hint">Tap a decoration in the inventory, answer the question and watch it fly onto the tree!</p></div><div class="decorations-panel"><h2>Choose a decoration</h2><div class="decorations-grid" id="decorationsGrid"></div><p class="instruction" id="decorationInstruction">Tap a decoration to get a question!</p></div></div><div class="file-errors" id="gameErrors"></div></section>
+<section class="screen" id="finalScreen"><div class="panel final-panel"><h2>MERRY CHRISTMAS!</h2><p><strong>You did it! Your Christmas tree looks amazing!</strong></p><div class="final-tree" id="finalTree"><img src="image/tree.png" class="tree-image" alt="Decorated Christmas tree"></div><p>You are Christmas stars!</p><button class="main-btn" id="playAgainButton">Play Again</button></div></section>
+</div>
+<div class="question-overlay" id="questionOverlay"><div class="question-card"><h2>Speaking Time!</h2><p><strong>Talk together!</strong></p><div class="question" id="questionText"></div><div class="pair-instructions"><div><strong>Student A:</strong> Ask the question.</div><div><strong>Student B:</strong> Answer the question.</div><div><strong>Student B:</strong> Ask a follow-up question.</div><div><strong>Both:</strong> Share your ideas!</div></div><p class="follow-up">Need an idea? Ask: Why? What about you? Can you tell me more?</p><p>When you finish speaking, click Done!</p><button class="secondary-btn" id="doneButton">Done!</button></div></div>
+<script>
+// =====================================================
+// ЗАВДАННЯ ДЛЯ РЕДАГУВАННЯ — кожне питання відповідає прикрасі з таким самим номером.
+// Шляхи до зображень також можна змінювати тут, якщо назви файлів зміняться.
+// =====================================================
+const tasks = [
+ {image:"image/1.webp", question:"What is your favourite Christmas food?"},
+ {image:"image/2.png", question:"Do you prefer Christmas presents or Christmas sweets?"},
+ {image:"image/3.png", question:"What do you usually do on Christmas?"},
+ {image:"image/4.webp", question:"What is the funniest Christmas present you have ever got?"},
+ {image:"image/5.webp", question:"Would you rather eat only chocolate for a week or only pizza?"},
+ {image:"image/6.png", question:"Would you rather have a dinosaur or a unicorn as a pet?"},
+ {image:"image/7.png", question:"Would you rather live in a gingerbread house or a chocolate castle?"},
+ {image:"image/8.png", question:"Would you rather decorate a Christmas tree with toys or sweets?"},
+ {image:"image/9.png", question:"Name 5 things that are red."},
+ {image:"image/10.png", question:"Make a sentence with the word MAGIC."}
+];
+// НАЗВА ГРИ ТА ТЕКСТИ ІНТЕРФЕЙСУ
+const GAME_TITLE = "Decorate the Christmas Tree";
+document.getElementById("gameTitle").textContent = GAME_TITLE;
+const $ = id => document.getElementById(id);
+const startScreen=$("startScreen"), gameScreen=$("gameScreen"), finalScreen=$("finalScreen");
+const grid=$("decorationsGrid"), tree=$("treeStage"), finalTree=$("finalTree"), overlay=$("questionOverlay");
+const total=tasks.length;
+let completed=[], activeTask=null, gameStarted=false, isAnimating=false;
+function showScreen(which){[startScreen,gameScreen,finalScreen].forEach(s=>s.classList.remove("active"));which.classList.add("active");}
+function reportMissing(path, box){const d=document.createElement("div");d.textContent="Image not found: "+path;box.appendChild(d);}
+function watchImage(img,path,box){img.addEventListener("error",()=>{if(img.dataset.reported)return;img.dataset.reported="1";img.style.visibility="hidden";reportMissing(path,box);});}
+// Перевіряємо локальні зображення та показуємо точний шлях, якщо файл відсутній.
+function checkAssets(){document.querySelectorAll(".tree-image").forEach(img=>watchImage(img,"image/tree.png",$("startErrors")));const bg=new Image();bg.onerror=()=>reportMissing("image/22.jpg",$("startErrors"));bg.src="image/22.jpg";}
+function renderDecorations(){grid.innerHTML="";$("gameErrors").innerHTML="";tasks.forEach((task,i)=>{const tile=document.createElement("div");tile.className="decoration";tile.dataset.index=i;const n=document.createElement("span");n.className="decoration-number";n.textContent=i+1;const img=document.createElement("img");img.src=task.image;img.alt="Christmas decoration "+(i+1);watchImage(img,task.image,$("gameErrors"));tile.append(n,img);tile.addEventListener("pointerdown",e=>onTileDown(e,tile,i));grid.appendChild(tile);});updateUI();}
+function onTileDown(e,tile,index){if(!gameStarted||isAnimating||completed[index]||activeTask!==null)return;e.preventDefault();openQuestion(index);}
+function openQuestion(index){if(completed[index]||activeTask!==null)return;activeTask=index;$("questionText").textContent=tasks[index].question;overlay.classList.add("show");}
+$("doneButton").addEventListener("click",()=>{if(activeTask===null||isAnimating)return;const index=activeTask;activeTask=null;overlay.classList.remove("show");$("decorationInstruction").textContent="Great job! Your decoration is moving onto the tree!";animateDecorationToTree(index);});
+// Після відповіді прикраса автоматично переміщується з панелі на ялинку.
+// Дитині не потрібно нічого перетягувати — достатньо натиснути Done!.
+function animateDecorationToTree(index){
+  const tile=grid.querySelector('.decoration[data-index="'+index+'"]');
+  const sourceImg=tile ? tile.querySelector('img') : null;
+  if(!sourceImg){completed[index]=true;updateUI();return;}
+  isAnimating=true;
+  const from=sourceImg.getBoundingClientRect();
+  const treeRect=tree.getBoundingClientRect();
+  const spots=[[50,13],[35,27],[65,27],[23,43],[50,43],[77,43],[33,60],[67,60],[42,77],[59,77]];
+  const spot=spots[index % spots.length];
+  const targetWidth=Math.max(32,treeRect.width*0.095);
+  const targetLeft=treeRect.left+treeRect.width*spot[0]/100-targetWidth/2;
+  const targetTop=treeRect.top+treeRect.height*spot[1]/100-targetWidth/2;
+  const flyer=document.createElement('img');
+  flyer.src=tasks[index].image;
+  flyer.alt='';
+  flyer.className='flight-decoration';
+  flyer.style.left=from.left+'px';
+  flyer.style.top=from.top+'px';
+  flyer.style.width=from.width+'px';
+  flyer.style.height=from.height+'px';
+  document.body.appendChild(flyer);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    flyer.style.left=targetLeft+'px';
+    flyer.style.top=targetTop+'px';
+    flyer.style.width=targetWidth+'px';
+    flyer.style.height=targetWidth+'px';
+  }));
+  setTimeout(()=>{
+    flyer.remove();
+    const placed=document.createElement('img');
+    placed.src=tasks[index].image;
+    placed.alt='Christmas decoration '+(index+1);
+    placed.className='placed-decoration';
+    placed.style.left=spot[0]+'%';
+    placed.style.top=spot[1]+'%';
+    placed.dataset.index=index;
+    watchImage(placed,tasks[index].image,$('gameErrors'));
+    // Після автоматичного розміщення дитина може самостійно пересунути іграшку.
+    enablePlacedDecorationDrag(placed);
+    tree.appendChild(placed);
+    completed[index]=true;
+    isAnimating=false;
+    $('decorationInstruction').textContent='Wonderful! Tap another decoration!';
+    updateUI();
+  },700);
+}
+// Самостійне переміщення вже розміщених іграшок по ялинці.
+// Іграшку можна перетягнути пальцем або мишкою; за межами ялинки вона повертається назад.
+function enablePlacedDecorationDrag(img){
+  let drag = null;
+  img.addEventListener('pointerdown', (event) => {
+    if (!gameStarted || isAnimating) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const rect = tree.getBoundingClientRect();
+    drag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originalLeft: img.style.left,
+      originalTop: img.style.top,
+      rect
+    };
+    img.setPointerCapture(event.pointerId);
+    img.style.zIndex = '20';
+    img.style.cursor = 'grabbing';
+  });
+
+  img.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    const x = parseFloat(drag.originalLeft) + dx / drag.rect.width * 100;
+    const y = parseFloat(drag.originalTop) + dy / drag.rect.height * 100;
+    img.style.left = Math.max(4, Math.min(96, x)) + '%';
+    img.style.top = Math.max(4, Math.min(96, y)) + '%';
+  });
+
+  function finishDrag(event){
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const inside = event.clientX >= drag.rect.left && event.clientX <= drag.rect.right &&
+                   event.clientY >= drag.rect.top && event.clientY <= drag.rect.bottom;
+    if (!inside){
+      img.style.left = drag.originalLeft;
+      img.style.top = drag.originalTop;
+    }
+    img.style.zIndex = '3';
+    img.style.cursor = 'grab';
+    drag = null;
+  }
+  img.addEventListener('pointerup', finishDrag);
+  img.addEventListener('pointercancel', finishDrag);
+}
+
+function updateUI(){const count=completed.filter(Boolean).length,left=total-count;$("questionsCounter").textContent=`Questions left: ${left}/${total}`;$("decorationsCounter").textContent=`Decorations left: ${left}/${total}`;$("progressBar").style.width=(count/total*100)+"%";grid.querySelectorAll(".decoration").forEach((el,i)=>{el.classList.remove("available","ready","completed");el.classList.add(completed[i]?"completed":"available");});if(count===total)setTimeout(showFinal,250);}
+function showFinal(){if(completed.filter(Boolean).length!==total)return;finalTree.querySelectorAll(".placed-decoration").forEach(el=>el.remove());tree.querySelectorAll(".placed-decoration").forEach(el=>{const clone=el.cloneNode(true);clone.style.pointerEvents="none";finalTree.appendChild(clone);});showScreen(finalScreen);}
+function startGame(){gameStarted=true;isAnimating=false;completed=Array(total).fill(false);activeTask=null;tree.querySelectorAll(".placed-decoration").forEach(el=>el.remove());finalTree.querySelectorAll(".placed-decoration").forEach(el=>el.remove());renderDecorations();$("decorationInstruction").textContent="Tap a decoration to get a question!";showScreen(gameScreen);}
+function restartGame(){gameStarted=false;isAnimating=false;activeTask=null;overlay.classList.remove("show");grid.innerHTML="";tree.querySelectorAll(".placed-decoration").forEach(el=>el.remove());finalTree.querySelectorAll(".placed-decoration").forEach(el=>el.remove());$("progressBar").style.width="0%";showScreen(startScreen);}
+$("startButton").addEventListener("click",startGame);$("playAgainButton").addEventListener("click",restartGame);
+checkAssets();
+</script>
+</body>
+</html>
